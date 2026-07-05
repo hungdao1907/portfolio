@@ -2,6 +2,23 @@ import { Download, MessageCircle } from 'lucide-react';
 import './About.css';
 
 const About = () => {
+  const handleDownloadCV = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const files = [
+      { url: '/downloads/Cv.Daoanhhung.VI.pdf', name: 'Cv.Daoanhhung.VI.pdf' },
+      { url: '/downloads/CV.DaoAnhHung.EN.pdf', name: 'CV.DaoAnhHung.EN.pdf' }
+    ];
+
+    files.forEach(file => {
+      const link = document.createElement('a');
+      link.href = file.url;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+  };
+
   return (
     <section id="about" className="section about">
       <div className="container">
@@ -70,7 +87,7 @@ const About = () => {
             </div>
 
             <div className="about-actions">
-              <a href="#" className="btn btn-primary btn-outline">
+              <a href="#" onClick={handleDownloadCV} className="btn btn-primary btn-outline">
                 <Download size={18} />
                 Download CV
               </a>
